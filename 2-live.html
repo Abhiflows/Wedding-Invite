@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Live stream · Abhishek & Anjali</title>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;600&family=Ramabhadra&family=NTR&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6b1a2a;--maroon-deep:#4a0f1c;--maroon-dark:#380a14;--gold:#c9a227;--gold-light:#f0d98a;--gold-deep:#a87e20}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'NTR','Cormorant Garamond',serif;color:#fff;text-align:center;
+ background:linear-gradient(160deg,var(--maroon),var(--maroon-deep) 55%,var(--maroon-dark));display:flex;align-items:center;justify-content:center;padding:24px}
+body.en{font-family:'Cormorant Garamond','NTR',serif}
+.lang-en{display:none}body.en .lang-en{display:block}body.en .lang-te{display:none}
+.frame{width:min(92vw,440px);border:1.5px solid var(--gold);border-radius:18px;padding:40px 24px 34px;background:rgba(56,10,20,.35);
+ box-shadow:0 0 0 6px rgba(201,162,39,.12),0 24px 60px rgba(0,0,0,.45)}
+.kicker{color:var(--gold-light);letter-spacing:3px;font-size:15px;text-transform:uppercase}
+body:not(.en) .kicker{text-transform:none;letter-spacing:1px;font-size:18px}
+.names{font-family:'Alex Brush',cursive;font-size:46px;line-height:1.2;margin:14px 0 6px}
+body:not(.en) .names{font-family:'Ramabhadra',sans-serif;font-size:34px;line-height:1.5}
+.date{color:var(--gold-light);font-size:19px}
+.div{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto}
+.msg{font-size:18px;line-height:1.7;color:#f6ecd0}
+.btn{display:inline-block;margin-top:20px;padding:13px 32px;border-radius:999px;background:linear-gradient(135deg,var(--gold-deep),var(--gold));
+ color:var(--maroon-dark);font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(201,162,39,.35)}
+.back{display:inline-block;margin-top:22px;color:var(--gold-light);font-size:15.5px;text-decoration:none;border-bottom:1px solid var(--gold)}
+.tog{position:fixed;top:14px;right:14px;background:rgba(56,10,20,.72);border:1px solid var(--gold);color:var(--gold-light);border-radius:999px;padding:7px 16px;font:inherit;font-size:15px;cursor:pointer}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e04b3a;margin-right:8px;animation:p 1.6s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+</head>
+<body>
+<button class="tog" id="tog" type="button"></button>
+<div class="frame">
+  <div class="kicker"><span class="live"></span><span class="lang-en">Live Stream</span><span class="lang-te">ప్రత్యక్ష ప్రసారం</span></div>
+  <div class="names lang-en">Abhishek &amp; Anjali</div><div class="names lang-te">అభిషేక్ &amp; అంజలి</div>
+  <div class="date lang-en">Saturday, 12 December 2026 · 8:24 a.m.</div><div class="date lang-te">శనివారం, 12 డిసెంబర్ 2026 · ఉదయం 8:24</div>
+  <div class="div"></div>
+  <div id="wait">
+    <p class="msg lang-en">The stream link will appear here before the muhurtham. Please check back on the wedding morning.</p>
+    <p class="msg lang-te">ముహూర్తానికి ముందు ప్రత్యక్ష ప్రసార లింక్ ఇక్కడ కనిపిస్తుంది. వివాహ రోజు ఉదయం మళ్ళీ చూడండి.</p>
+  </div>
+  <div id="go" style="display:none">
+    <p class="msg lang-en">Join us live from wherever you are.</p>
+    <p class="msg lang-te">మీరు ఎక్కడ ఉన్నా మాతో ప్రత్యక్షంగా పాల్గొనండి.</p>
+    <a class="btn" id="watch" href="#" target="_blank" rel="noopener"><span class="lang-en">Watch live</span><span class="lang-te">ప్రత్యక్ష ప్రసారం చూడండి</span></a>
+  </div>
+  <a class="back" href="./"><span class="lang-en">&larr; Back to invitation</span><span class="lang-te">&larr; ఆహ్వానానికి తిరిగి</span></a>
+</div>
+<script>
+// Put the stream URL between the quotes (YouTube Live, etc.). Leave empty until it is ready.
+var STREAM_URL='';
+if(STREAM_URL){document.getElementById('wait').style.display='none';document.getElementById('go').style.display='block';document.getElementById('watch').href=STREAM_URL}
+function setLang(l){document.body.classList.toggle('en',l==='en');document.getElementById('tog').innerHTML=l==='en'?'భాష: <b>English</b>':'Language: <b>తెలుగు</b>';try{localStorage.setItem('aa-lang',l)}catch(e){}}
+document.getElementById('tog').onclick=function(){setLang(document.body.classList.contains('en')?'te':'en')};
+var q=new URLSearchParams(location.search),sv=null;try{sv=localStorage.getItem('aa-lang')}catch(e){}
+setLang(q.get('lang')||sv||'en');
+</script>
+</body>
+</html>
