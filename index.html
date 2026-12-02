@@ -440,7 +440,7 @@ function openInvite(instant){
     c.classList.add('open');
     document.body.classList.add('opened');  // invitation is ready behind the curtain
   },650);
-  setTimeout(function(){cu.classList.add('lifting')},1100); // theatre curtain rises from the bottom
+  setTimeout(function(){cu.classList.add('lifting')},300); // theatre curtain rises from the bottom
   setTimeout(function(){
     cu.classList.remove('show');
     document.body.classList.remove('locked');
@@ -476,4 +476,4 @@ setLang(q.get('lang')||'en');
 if(q.get('opened')==='1'){openInvite(true)}
 </script>
 </body>
-            </html>
+  </html>
