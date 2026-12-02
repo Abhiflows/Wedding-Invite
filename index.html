@@ -191,12 +191,12 @@ body.en .hosts{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:
 .valance img{height:52px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
 
 /* ---------- scroll cue ---------- */
-.scroll-cue{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);z-index:48;
-  display:flex;flex-direction:column;align-items:center;gap:2px;min-width:150px;padding:8px 20px 10px;
-  border:1px solid var(--gold);border-radius:999px;background:rgba(56,10,20,.9);
-  color:var(--gold-light);box-shadow:0 4px 22px rgba(0,0,0,.35);text-align:center;
-  opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
-body.opened:not(.cue-hidden) .scroll-cue{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .45s ease,transform .45s ease}
+.scroll-cue{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;
+  width:max-content;min-width:150px;margin:-5px auto 14px;padding:8px 20px 10px;
+  border:1px solid var(--gold);border-radius:999px;background:rgba(56,10,20,.94);
+  color:var(--gold-light);box-shadow:0 4px 22px rgba(0,0,0,.28);text-align:center;
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+body.opened:not(.cue-hidden) .scroll-cue{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .45s ease,transform .45s ease}
 .scroll-cue-label{font-size:15px;line-height:1.1;letter-spacing:1.4px;text-transform:uppercase}
 body:not(.en) .scroll-cue-label{font-family:'NTR',serif;text-transform:none;letter-spacing:.5px;font-size:17px}
 .scroll-cue-arrow{width:11px;height:11px;border-right:2px solid var(--gold-light);border-bottom:2px solid var(--gold-light);transform:rotate(45deg);animation:scrollCueBounce 1.15s ease-in-out infinite}
@@ -239,12 +239,6 @@ body:not(.en) .scroll-cue-label{font-family:'NTR',serif;text-transform:none;lett
 <!-- ============ MAIN ============ -->
 <div id="main">
 
-  <button class="scroll-cue" type="button" onclick="scrollPastHero()" aria-label="Scroll down to see the invitation">
-    <span class="scroll-cue-label lang-en">Scroll down</span>
-    <span class="scroll-cue-label lang-te">కిందికి స్క్రోల్ చేయండి</span>
-    <span class="scroll-cue-arrow" aria-hidden="true"></span>
-  </button>
-
   <div class="hero">
     <div class="lang-te">
       <img class="hero-logo" data-img="logo-gold" alt="వివాహ లోగో">
@@ -259,6 +253,12 @@ body:not(.en) .scroll-cue-label{font-family:'NTR',serif;text-transform:none;lett
       <div class="hero-sub">Sumuhurtham 8:24 a.m. · Hyderabad</div>
     </div>
   </div>
+
+  <button class="scroll-cue" type="button" onclick="scrollPastHero()" aria-label="Scroll down to see the invitation">
+    <span class="scroll-cue-label lang-en">Scroll down</span>
+    <span class="scroll-cue-label lang-te">కిందికి స్క్రోల్ చేయండి</span>
+    <span class="scroll-cue-arrow" aria-hidden="true"></span>
+  </button>
 
   <div class="page">
 
@@ -476,4 +476,4 @@ setLang(q.get('lang')||'en');
 if(q.get('opened')==='1'){openInvite(true)}
 </script>
 </body>
-  </html>
+            </html>
