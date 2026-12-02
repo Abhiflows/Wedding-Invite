@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -405,7 +405,7 @@ document.getElementById('calBtnEn').href=icsHref;
 // initial state (support ?lang=en and ?opened=1)
 var q=new URLSearchParams(location.search);
 var saved=null; try{saved=localStorage.getItem('aa-lang')}catch(e){}
-setLang(q.get('lang')||saved||'te');
+setLang(q.get('lang')||'en');
 if(q.get('opened')==='1'){openInvite(true)}
 </script>
 </body>
